@@ -155,7 +155,7 @@ const CommandItem: FC<{
       }}
       onMouseMove={onHover?.bind(null, command)}
       className={css({
-        cursor: onClick && !disabled ? 'pointer' : undefined,
+        cursor: onClick && (!disabled || customize) ? 'pointer' : undefined,
         position: 'relative',
         textAlign: 'left',
 
@@ -179,7 +179,7 @@ const CommandItem: FC<{
         paddingBlock: viewType === 'grid' ? undefined : paddingSize,
       })}
       onClick={e => {
-        if (!disabled) {
+        if (!disabled || customize) {
           onClick?.(e, command)
         }
       }}
