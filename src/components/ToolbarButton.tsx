@@ -138,7 +138,7 @@ const ToolbarButton: FC<ToolbarButtonProps> = ({
 
       lastScrollLeft.current = toolbarEl.scrollLeft
 
-      if (!disabled) {
+      if (!disabled || customize) {
         onTapUp?.(commandId, e)
       }
     },
@@ -168,7 +168,7 @@ const ToolbarButton: FC<ToolbarButtonProps> = ({
 
       lastScrollLeft.current = toolbarEl.scrollLeft
 
-      if (!disabled) {
+      if (!disabled || customize) {
         haptics.medium()
         onTapDown?.(commandId, e)
       }
